@@ -19,7 +19,8 @@ analytics. Today I lead research on hyper-realistic, interactive avatars at
 Colossyan, Sporttotal and Meshcapade (now part of Epic Games).
 
 I went to grad school at [TU Munich](https://www.tum.de), where I majored in
-computer vision and graphics.
+computer vision and graphics and worked with
+[Slobodan Ilic](https://www.cs.cit.tum.de/en/camp/members/senior-affiliates/slobodan-ilic/).
 
 ## Get in touch
 
