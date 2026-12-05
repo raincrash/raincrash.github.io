@@ -21,7 +21,21 @@
   font-size: 1.05rem;
   line-height: 1.6;
   color: var(--muted);
+  margin: 0 0 1.25rem;
+}
+
+.home__intro {
+  max-width: 36rem;
+  line-height: 1.65;
+  color: var(--fg-soft);
   margin: 0 0 2.25rem;
+}
+
+.home__recent { margin-top: 3.5rem; }
+.home__label {
+  font: 400 .8rem/1 var(--font-mono);
+  color: var(--muted);
+  margin: 0 0 .75rem;
 }
 
 .home__nav {

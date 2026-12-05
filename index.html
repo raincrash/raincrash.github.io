@@ -7,10 +7,26 @@ section: home
   <canvas class="mesh home__mark" aria-hidden="true"></canvas>
   <h1 class="home__name">Sricharan Chiruvolu</h1>
   <p class="home__role">AI Research Lead · generative AI, computer vision &amp; 3D · Munich</p>
+  <p class="home__intro">I'm Sri. I work on real-time digital humans: photorealistic avatars
+    you can talk to, built with 3D Gaussian Splatting and diffusion models. Here I write
+    about machine learning, 3D vision and geometry, and share photographs from film and digital.</p>
   <nav class="home__nav" aria-label="Sections">
     <a href="{{ '/about/' | relative_url }}">About</a>
     <a href="{{ '/blog/' | relative_url }}">Random musings</a>
     <a href="https://github.com/{{ site.handles.github }}" rel="noopener">GitHub</a>
     <a href="{{ '/photography/' | relative_url }}">Photography</a>
   </nav>
+
+  <section class="home__recent" aria-labelledby="recent-heading">
+    <h2 id="recent-heading" class="home__label">Recent writing</h2>
+    <ul class="post-list">
+      {%- for post in site.posts limit: 3 %}
+      <li class="post-item">
+        <time class="post-item__date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time>
+        <h3 class="post-item__title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+        <p class="post-item__desc">{{ post.description | default: post.excerpt | strip_html | truncatewords: 32 }}</p>
+      </li>
+      {%- endfor %}
+    </ul>
+  </section>
 </section>
