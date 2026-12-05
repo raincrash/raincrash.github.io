@@ -2,29 +2,32 @@
 title: About
 permalink: /about/
 section: about
-description: "Sricharan Chiruvolu is an AI Research Lead in Munich working on generative AI, computer vision and 3D: digital humans, Gaussian Splatting, diffusion."
+description: "Sricharan Chiruvolu works in Munich on generative AI, computer vision and 3D: real-time digital humans, Gaussian Splatting and diffusion."
 ---
 {% include person-jsonld.html %}
 
 <img class="about-photo" src="{{ site.author.avatar }}" alt="Sricharan Chiruvolu" width="88" height="88">
 
-I'm Sri, an AI Research Lead working on **real-time digital humans and
-generative AI**: photorealistic avatars that you can talk to, built on 3D
-Gaussian Splatting, diffusion models and a lot of inference optimization.
+Hi, I'm Sricharan Chiruvolu (Sri), an AI research engineer based in Munich. I
+specialise in computer vision, 3D reconstruction and generative modelling,
+building scalable systems that turn state-of-the-art research into real-world
+products.
 
-I lead the research team at [Beyond Presence](https://www.beyondpresence.ai).
-Before that I led performance capture and animation research at Colossyan,
-built multi-player motion capture for sports broadcasting at Sporttotal, and
-was an early engineer at Meshcapade (now Epic Games), working on SMPL
-digital humans. I studied Computer Science at
-[TU Munich](https://www.tum.de), focusing on vision and graphics.
+I work at the intersection of digital humans and generative AI, with
+experience developing full-body avatars, talking-head systems and real-time
+performance capture across workplace learning, fashion, AR/VR and sports
+analytics. I currently lead research on hyper-realistic, interactive avatars
+at [Beyond Presence](https://www.beyondpresence.ai). Before that I worked on
+avatars and performance capture at Colossyan, Sporttotal and Meshcapade
+(now part of Epic Games).
 
-When I'm away from the screen, I'm usually behind a camera: film and digital,
-at home in Munich and on the road. Some of it ends up [here]({{ '/photography/' | relative_url }}).
+I went to grad school at [TU Munich](https://www.tum.de) and majored in
+computer vision and graphics.
 
 ## Get in touch
 
-The best way to reach me is email, or drop me a note here.
+Always happy to chat about research, digital humans or potential
+collaborations. Email me or drop a note below.
 
 {% include contact-form.html %}
 

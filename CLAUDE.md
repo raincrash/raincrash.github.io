@@ -53,9 +53,11 @@ Sri exports from Capture One; anything ≥2000 px is fine. Low-res Instagram exp
 
 ## Content facts (keep consistent)
 
-- Role: AI Research Lead at Beyond Presence, Munich. Previously Colossyan, Sporttotal,
+- Work: leads research at Beyond Presence, Munich. Don't use the title "AI Research Lead"
+  anywhere on the site. Previously Colossyan, Sporttotal,
   Meshcapade (now Epic Games). Studied at TU Munich.
-- Tagline: "AI Research Lead · generative AI, computer vision & 3D · Munich".
+- Tagline: "Notes on machine learning, 3D vision and geometry." Keep it general: no job titles or niche topics
+  (the About page has the detail), and no photography in it (a side project).
 - Photography: film and digital. Current cameras are listed once, on /photography/
   (`cameras:` in `_data/photography.yml`); don't repeat them elsewhere in copy.
 - Contact: email is the preferred channel; the About page has a Formspree contact form

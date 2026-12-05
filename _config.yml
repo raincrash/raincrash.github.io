@@ -1,9 +1,9 @@
 # ─── Site ──────────────────────────────────────────────────────────────
 title: Sricharan Chiruvolu
-tagline: AI Research Lead · Generative AI, Computer Vision & 3D
+tagline: Notes on machine learning, 3D vision and geometry
 description: >-
-  AI Research Lead in Munich working on generative AI, computer vision and 3D.
-  Notes on machine learning and geometry; photography on film and digital.
+  Notes on machine learning, 3D vision and geometry by Sricharan Chiruvolu,
+  an applied machine learning researcher in Munich.
 url: "https://sric.me"
 baseurl: ""
 lang: en
@@ -14,7 +14,6 @@ author:
   avatar: https://avatars.githubusercontent.com/u/9132273?v=4
   url: https://sric.me/about/
   # Used in the structured-data profile on Home and About (_includes/person-jsonld.html).
-  job_title: AI Research Lead
   works_for: { name: Beyond Presence, url: "https://www.beyondpresence.ai" }
   alumni_of: { name: Technical University of Munich, url: "https://www.tum.de" }
   city: Munich

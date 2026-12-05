@@ -11,7 +11,6 @@
     "alternateName": ["Sri Chiruvolu", {{ site.handles.github | jsonify }}],
     "url": {{ '/' | absolute_url | jsonify }},
     "image": {{ a.avatar | jsonify }},
-    "jobTitle": {{ a.job_title | jsonify }},
     "description": {{ site.description | jsonify }},
     "worksFor": { "@type": "Organization", "name": {{ a.works_for.name | jsonify }}, "url": {{ a.works_for.url | jsonify }} },
     "alumniOf": { "@type": "CollegeOrUniversity", "name": {{ a.alumni_of.name | jsonify }}, "url": {{ a.alumni_of.url | jsonify }} },

@@ -46,7 +46,7 @@ EOF
 }
 
 if [ "${1:-}" = "--site" ]; then
-  card "AI Research Lead · Munich" "Sricharan Chiruvolu" "musings · photography" "$root/assets/og/default.png"
+  card "Notes on machine learning, 3D vision and geometry" "Sricharan Chiruvolu" "musings · photography" "$root/assets/og/default.png"
   cat > "$tmp/logo.html" <<EOF
 <!doctype html><html><head><style>html,body{margin:0;width:512px;height:512px;background:#fafaf9}
 svg{width:400px;height:400px;margin:56px}</style></head><body>$mark</body></html>
