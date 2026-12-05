@@ -32,4 +32,5 @@ drop a note below.
   <li>{% include email-link.html %}</li>
   <li><a href="https://github.com/{{ site.handles.github }}" rel="noopener">github</a></li>
   <li><a href="https://www.linkedin.com/in/{{ site.handles.linkedin }}/" rel="noopener">linkedin</a></li>
+  <li><a class="chips__item--accent" href="{{ '/assets/SricharanChiruvolu-CV.pdf' | relative_url }}" target="_blank" rel="noopener">cv (pdf)</a></li>
 </ul>

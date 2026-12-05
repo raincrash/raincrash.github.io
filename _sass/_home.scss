@@ -63,6 +63,14 @@
     transition: border-color .15s, color .15s;
     &:hover { border-color: var(--accent); color: var(--accent); }
   }
+  .chips__item--accent {
+    color: var(--accent);
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    font-weight: 500;
+    transition: border-color .15s, color .15s, background-color .15s;
+    &:hover { color: var(--bg); background: var(--accent); }
+  }
 }
 
 .prose .chips { padding: 0; margin-top: 2rem; }
