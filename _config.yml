@@ -11,14 +11,14 @@ timezone: Europe/Berlin
 
 author:
   name: Sricharan Chiruvolu
-  avatar: https://avatars.githubusercontent.com/u/9132273?v=4
+  avatar: /assets/sri.jpg
   url: https://sric.me/about/
   # Used in the structured-data profile on Home and About (_includes/person-jsonld.html).
   works_for: { name: Beyond Presence, url: "https://www.beyondpresence.ai" }
   alumni_of: { name: Technical University of Munich, url: "https://www.tum.de" }
   city: Munich
   country: DE
-  knows_about: [Generative AI, Computer Vision, 3D Reconstruction, 3D Gaussian Splatting, Digital Humans, Diffusion Models, Photography]
+  knows_about: [Machine Learning, Computer Vision, 3D Reconstruction, Generative Models, Diffusion Models, 3D Gaussian Splatting, Geometry Processing]
 
 # Contact: the About page email link and form (Formspree, https://formspree.io).
 # The address is split into user + domain and only put together by JavaScript in

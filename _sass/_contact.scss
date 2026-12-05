@@ -55,6 +55,13 @@
   &:disabled { opacity: .6; cursor: progress; }
 }
 
+.contact-form__note {
+  margin: 0 !important;
+  font-size: .8rem;
+  color: var(--muted);
+  a { color: inherit; }
+}
+
 .contact-form__status {
   margin: 0 !important;
   font-size: .85rem;

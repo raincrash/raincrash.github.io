@@ -6,7 +6,7 @@ description: "Sricharan Chiruvolu is an AI research engineer in Munich, working 
 ---
 {% include person-jsonld.html %}
 
-<img class="about-photo" src="{{ site.author.avatar }}" alt="Sricharan Chiruvolu" width="88" height="88">
+<img class="about-photo" src="{{ site.author.avatar | relative_url }}" alt="Sricharan Chiruvolu" width="88" height="88">
 
 Hi, I'm Sricharan Chiruvolu (Sri), an AI research engineer based in Munich. I
 specialise in computer vision, 3D reconstruction and generative modelling, and I

@@ -19,7 +19,7 @@ A manifold is defined as a topological space that locally resembles Euclidean sp
 
 In computer vision, the notion a manifold is used quite frequently – in rotation averaging (the rotation group \\( SO(3) \\)), structure and motion (“Essential” manifold), to capture the shape of an object (“Shape” manifolds), to model a set of images (“Grassmann” manifolds) or to simply represent a sphere \\( S^n \\).
 
-![The space of essential matrices as a Riemannian manifold, C: Roberto Tron](<http://sites.bu.edu/tron/files/2016/08/essentialManifold.png>)
+![The space of essential matrices as a Riemannian manifold, C: Roberto Tron](<https://sites.bu.edu/tron/files/2016/08/essentialManifold.png>)
 
 
 A “Hilbert” space is an abstract vector space with an inner product that is complete with respect to the distance it induces: every Cauchy sequence converges, which is what allows calculus to be used. This generalises the notion of Euclidean space by extending the methods of vector algebra and calculus from 2D Euclidean plane and 3D spaces to higher dimensions.
