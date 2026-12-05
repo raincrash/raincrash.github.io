@@ -47,6 +47,9 @@
   }
 }
 
+// Home already lists these links under the name; keep only the toggle up top.
+.section-home .nav a { display: none; }
+
 .theme-toggle {
   display: grid;
   place-items: center;

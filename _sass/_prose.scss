@@ -23,6 +23,18 @@
   h4 { font-size: 1rem; }
   h2 + *, h3 + *, h4 + * { margin-top: .6em !important; }
 
+  .heading-anchor {
+    margin-left: .4em;
+    color: var(--muted);
+    font-weight: 400;
+    text-decoration: none;
+    opacity: 0;
+    transition: opacity .15s;
+    &:hover, &:focus-visible { color: var(--accent); opacity: 1; }
+  }
+  h2:hover .heading-anchor, h3:hover .heading-anchor { opacity: 1; }
+  @media (hover: none) { .heading-anchor { opacity: .5; } }
+
   a { color: var(--fg); text-decoration-color: var(--accent); text-decoration-thickness: 1px; }
   a:hover { color: var(--accent); }
 

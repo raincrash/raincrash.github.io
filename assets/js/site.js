@@ -122,3 +122,18 @@
     x0 = null;
   });
 })();
+
+// Link icons on post headings, so a section can be shared by its URL.
+(function () {
+  var hs = document.querySelectorAll(".prose--post h2[id], .prose--post h3[id]");
+  for (var i = 0; i < hs.length; i++) {
+    var a = document.createElement("a");
+    a.className = "heading-anchor";
+    a.href = "#" + hs[i].id;
+    a.setAttribute("aria-hidden", "true"); // keeps heading names clean for screen readers
+    a.tabIndex = -1;
+    a.title = "Link to this section";
+    a.textContent = "#";
+    hs[i].appendChild(a);
+  }
+})();
