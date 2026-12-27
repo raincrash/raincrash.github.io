@@ -7,6 +7,8 @@ GitHub Pages builds it from the **`gh-pages`** branch (the only branch) and serv
 
 - **Home** `index.html` · **About** `about.md` · **Random Musings** `blog/index.html` (paginated)
 - **Photography** `photography/index.html` (album tiles) → one page per album
+- **Games** `games/index.md` (list) → `games/imposter/`, a standalone page with its own look, font and
+  offline service worker. Jekyll copies it as is, so it doesn't use the site's layout or tokens.
 
 ## Quick start
 
