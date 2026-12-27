@@ -17,7 +17,8 @@ Fonts, scripts and styles are all served from this site, not from third parties.
 The light/dark switch remembers your choice in your browser's local storage. It
 never leaves your device.
 
-The [Imposter](/games/imposter/) game saves player names, scores and settings
+The [Imposter](/games/imposter/) game saves player names, scores, settings,
+your own words and your ratings of word pairs
 in your browser's local storage too. They never leave your device either. It also keeps a copy of
 itself in your browser so it can work offline.
 

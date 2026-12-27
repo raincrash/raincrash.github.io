@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Imposter game: free, on one phone, no app</title>
-<meta name="description" content="Play the Imposter word game free on one phone. Everyone gets the secret word except the imposter. 21 word packs, no app, no sign-up.">
+<meta name="description" content="Play the Imposter word game free on one phone. Everyone gets the secret word except the imposter. 22 word packs, no app, no sign-up.">
 <link rel="canonical" href="https://sric.me/games/imposter/">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -20,6 +20,7 @@
 <meta property="og:image" content="https://sric.me/games/imposter/share.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="overpass-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Imposter","url":"https://sric.me/games/imposter/","description":"A free pass-the-phone word game for 3 to 12 players.","applicationCategory":"GameApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","image":"https://sric.me/games/imposter/share.png","author":{"@type":"Person","name":"Sricharan Chiruvolu","url":"https://sric.me/about/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}</script>
 <style>
 @font-face{font-family:Overpass;src:url(overpass-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{color-scheme:light dark;--bg:#0b55ab;--deep:#08438a;--sky:#1c69c4;--card:#fff;--ink:#fff;--dark:#0a2342;--red:#d6202b;--line:rgba(255,255,255,.4)}
@@ -41,7 +42,8 @@ option{background:#08438a;color:#fff}::placeholder{color:#c3d6ec;opacity:1}
 h1:focus-visible{outline:0}
 .quiet{border-color:transparent;text-decoration:underline;text-underline-offset:4px}
 [hidden]{display:none}.stick{position:sticky;bottom:0;background:var(--bg);margin-inline:-16px;padding:12px 16px}#why:empty{display:none}
-.rule{background:var(--red);border-radius:14px;padding:14px 16px;font-weight:700;font-size:20px;line-height:1.3}.end{margin-top:auto;display:grid;gap:10px}
+button,.rule{overflow-wrap:anywhere}
+.win{background:#fff!important;color:#0a2342;text-align:center;font-size:24px!important}.rule{background:var(--red);border-radius:14px;padding:14px 16px;font-weight:700;font-size:20px;line-height:1.3}.end{margin-top:auto;display:grid;gap:10px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>
@@ -74,20 +76,24 @@ body:not([data-v=setup]) #app{padding-top:40px;max-width:620px}.sign{max-height:
 <section id="guide" aria-label="How to play">
 <div class="two"><div><h2>How to play</h2>
 <ol><li>Add 3 to 12 players and tap Deal the words.</li>
-<li>Pass the phone round. Hold the card to see your word, and let go to hide it.</li>
+<li>Pass the phone round. Hold the card to see your word, and let go to hide it. If holding is awkward, turn on Tap to show cards under Extras.</li>
 <li>One of you is the imposter and doesn't get the word. Bigger groups can have two or three.</li>
 <li>Take turns giving one-word clues. Too vague looks suspicious, too obvious helps the imposter.</li>
-<li>Argue, then vote. If you catch the imposter, they get one guess at the word to steal the round.</li></ol></div>
+<li>Argue, then vote. If you catch the imposter, they get one guess at the word to steal the round. With two or three imposters, you have to catch them all.</li></ol></div>
 <div><h2>Good to know</h2>
-<h3>How does scoring work?</h3><p>Catch the imposter and everyone else gets one point. If the imposter gets away or guesses the word, they get two.</p>
+<h3>How does scoring work?</h3><p>Catch the imposter and everyone else gets one point. If the imposter gets away or guesses the word, they get two. With several imposters, each of them gets two. The first to 10 wins, or change that under Play to.</p>
 <h3>What does "A similar word" do?</h3><p>The imposter gets a related word instead, such as energy drink when everyone else has coffee. Nobody is told who they are, so you have to work it out from the clues.</p>
+<h3>What if the vote is tied?</h3><p>Talk it over and vote again, or tap It's a tie and the imposter gets away.</p>
+<h3>Is it OK for kids?</h3><p>Start with the For kids pack and leave the two marked 18+ switched off. The 18+ packs are never picked for you. A similar word uses its own mixed list, which suits older kids and adults better.</p>
+<h3>Using a screen reader?</h3><p>Turn on Tap to show cards and use headphones, because your word may be read out loud.</p>
 <h3>Can the driver play?</h3><p>Yes, by listening only. Set who's driving and they never get a turn with the phone.</p>
 <h3>Does it work offline?</h3><p>In most browsers, yes, once you've opened it with a connection. Add it to your home screen to find it quickly.</p></div></div>
-<footer><button type="button" id="share">Share this game</button><a href="/">Made by Sri</a><a href="/privacy/">Privacy</a></footer>
+<footer><button type="button" id="share">Share this game</button><a href="/about/">Suggest words or report a problem</a><a href="/">Made by Sri</a><a href="/privacy/">Privacy</a><button type="button" id="wipe" class="quiet">Delete saved data</button></footer>
 </section>
 <script>
 {
 const P={
+"For kids":"Dog:Friend|Cat:Naps|Rainbow:Colours|Dinosaur:Big|Balloon:Float|Bicycle:Wheels|Teddy bear:Cuddle|Igloo:Ice|Pirate:Ship|Princess:Castle|Robot:Metal|Rocket:Space|Cupcake:Icing|Swing:Playground|Train:Track|Frog:Jump|Banana:Yellow|Sandcastle:Beach|Fire engine:Red|Moon:Night|Puddle:Splash|Jelly:Wobble|Monkey:Climb|Backpack:School",
 "Food":"Pizza:Shared|Sushi:Rice|Pancakes:Morning|Popcorn:Noise|Ice cream:Cold|Burger:Layers|Spaghetti:Messy|Chocolate:Melts|Cheese:Old|Watermelon:Summer|Croissant:Flaky|Tacos:Folded|Honey:Sticky|Pretzel:Twisted|Avocado:Green|Omelette:Pan|Garlic:Smell|Lemon:Sour|Doughnut:Round|Soup:Spoon|French fries:Salt|Mushroom:Forest|Peanut butter:Spread|Coconut:Tropical",
 "Indian food":"Biryani:Layers|Samosa:Triangle|Dosa:Crispy|Pani puri:One bite|Gulab jamun:Syrup|Masala chai:Steam|Naan:Oven|Paneer:White|Mango lassi:Glass|Idli:Soft|Vada pav:Street|Jalebi:Orange|Pickle:Jar|Papad:Crunch|Raita:Cooling|Butter chicken:Creamy|Pongal:Festival|Chole bhature:Puffy|Kulfi:Cold|Rasam:Peppery",
 "Animals":"Penguin:Walk|Elephant:Memory|Giraffe:Tall|Octopus:Arms|Kangaroo:Pocket|Flamingo:Colour|Hedgehog:Small|Shark:Teeth|Owl:Night|Camel:Dry|Panda:Lazy|Crocodile:River|Bee:Busy|Parrot:Loud|Sloth:Slow|Peacock:Show-off|Squirrel:Storage|Dolphin:Clever|Goat:Stubborn|Bat:Upside down|Lion:Hair|Snail:House|Zebra:Pattern|Hippo:Water",
@@ -99,10 +105,10 @@ const P={
 "Films":"Titanic:Water|Jurassic Park:Fences|The Matrix:Choice|Finding Nemo:Search|Harry Potter:School|Frozen:Weather|Jaws:Swimming|Star Wars:Family|The Lion King:Sunrise|Shrek:Swamp|Home Alone:Traps|Inception:Layers|Spider-Man:City|Toy Story:Bedroom|Avatar:Blue|The Godfather:Family|Ghostbusters:Uniform|Gladiator:Crowd|Ratatouille:Kitchen|Back to the Future:Car",
 "Indian films":"Sholay:Friendship|RRR:Dance|Baahubali:Waterfall|3 Idiots:College|Lagaan:Match|Dangal:Training|DDLJ:Train|Pushpa:Forest|Zindagi Na Milegi Dobara:Road trip|Drishyam:Alibi|Chak De! India:Team|Om Shanti Om:Rebirth|PK:Stranger|Arjun Reddy:Temper|Magadheera:Past|Devdas:Heartbreak|Eega:Tiny|Hera Pheri:Phone call|Munna Bhai MBBS:Hugs|Jab We Met:Missed train",
 "Indian life":"Auto rickshaw:Bargain|Monsoon:Wet|Diwali:Lights|Wedding buffet:Queue|Pressure cooker:Whistle|Holi:Messy|Nosy aunty:Questions|Ceiling fan:Overhead|Power cut:Dark|Mosquito bat:Zap|Steel tiffin:Lunch|Sleeper train:Bunk|Exam results:Nerves|Cricket in the street:Broken window|Family WhatsApp group:Forwards|Hair oil:Head|Temple bell:Ring|Coconut seller:Knife|Traffic police:Whistle|Mango season:Sweet",
-"Life in Germany":"Pfand machine:Bottles|Döner:Late night|Autobahn:Fast|Oktoberfest:Crowded|Deutsche Bahn delay:Waiting|Quiet Sunday:Closed|Recycling bins:Colours|Lederhosen:Outfit|Currywurst:Sauce|Christmas market:Mugs|Tax return:Paper|Tatort:Sunday|Bakery queue:Morning|Kindergarten:Small|Pretzel:Knot|Sauna rules:Naked|Finding a flat:Hopeless|Beer garden:Benches|Airing the room:Windows|White asparagus:Season",
+"Life in Germany":"Pfand machine:Bottles|Döner:Late night|Autobahn:Fast|Oktoberfest:Crowded|Deutsche Bahn delay:Waiting|Quiet Sunday:Closed|Recycling bins:Colours|Lederhosen:Outfit|Currywurst:Sauce|Christmas market:Mugs|Tax return:Paper|Tatort:Sunday|Bakery queue:Morning|Kindergarten:Small|Potato salad:Bowl|Sauna rules:Towel|Finding a flat:Hopeless|Beer garden:Benches|Airing the room:Windows|White asparagus:Season",
 "Christmas and New Year":"Santa:Beard|Snowman:Melts|Mulled wine:Warm|Reindeer:Pull|Fairy lights:Tangled|Gingerbread house:Edible|Secret Santa:Budget|Ugly jumper:Wool|Fireworks:Midnight|New Year's resolution:Broken|Leftovers:Tomorrow|Wrapping paper:Tear|Advent calendar:Doors|Mistletoe:Above|Stocking:Hang|Board game fight:Family|Countdown:Numbers|Returning a gift:Receipt|Champagne:Pop|Post-Christmas diet:Regret",
 "Awkward moments":"Forgetting someone's name:Panic|Replying all:Oops|Waving at a stranger:Mistake|Singing Happy Birthday to you:Smile|Silent lift ride:Close|Being left on read:Waiting|Meeting your ex:Avoid|Clogged toilet:Panic|Calling the teacher Mum:School|Bad haircut:Pretend|Zip undone:Notice|Two people, one armrest:Battle|Laughing at the wrong time:Hold it|Card declined:Again|Parents joining social media:Follow|Pushing a pull door:Try again|First date silence:Drinks|Accidental like:Old photo|Snoring on a plane:Neighbour|Walking in on someone:Knock",
-"Guilty pleasures":"Midnight snack:Kitchen|Reality TV:Drama|Snoozing the alarm:Again|Online shopping:Basket|Checking an ex's profile:Scroll|Karaoke:Loud|Cancelling plans:Relief|Eating from the pot:Spoon|Gossip:Whisper|Skipping the gym:Tomorrow|Long hot shower:Steam|Popping bubble wrap:Pop|Horoscopes:Believe|Second dessert:Room|Binge-watching:Next|Duty-free perfume testers:Free|Talking to pets:Voice|Hotel breakfast buffet:Too much|Bad pop music:Secret|Napping:Afternoon",
+"Guilty pleasures":"Midnight snack:Kitchen|Reality TV:Drama|Snoozing the alarm:Again|Online shopping:Basket|Checking an ex's profile:Scroll|Karaoke:Loud|Cancelling plans:Relief|Eating from the pot:Spoon|Gossip:Whisper|Skipping the gym:Tomorrow|Long hot shower:Steam|Popping bubble wrap:Satisfying|Horoscopes:Believe|Second dessert:Room|Binge-watching:Next|Duty-free perfume testers:Airport|Talking to pets:Voice|Hotel breakfast buffet:Too much|Bad pop music:Secret|Napping:Afternoon",
 "Internet and apps":"Selfie:Angle|Meme:Share|Password:Forgotten|Podcast:Talking|Influencer:Free stuff|Video call:Frozen|Voice note:Long|Dating app:Swipe|Unboxing video:Reveal|Emoji:Tiny|Wi-Fi:Invisible|Cookie banner:Accept|Troll:Mean|Hashtag:Symbol|Autocorrect:Wrong|Screenshot:Proof|Spam email:Prince|Filter:Fake|Cloud storage:Full|Chatbot:Answers",
 "Office life":"Coffee machine:Queue|Monday meeting:Long|Calendar invite:Decline|Printer:Broken|Out of office:Away|Team building:Forced|Desk plant:Dying|Small talk:Weekend|Deadline:Late|Job interview:Shirt|Office party:Regret|Pay rise:Ask|Noisy colleague:Headphones|Stolen lunch:Fridge|Spreadsheet:Cells|Sick day:Voice|Presentation:Next|Muted microphone:Hello?|Working from home:Pyjamas|Farewell card:Sign",
 "Famous characters":"Batman:Night|Sherlock Holmes:Clues|Darth Vader:Breathing|Cinderella:Late|Dracula:Neck|Mario:Jump|Pikachu:Small|James Bond:Suit|Robin Hood:Rich|Barbie:Pink|The Grinch:Grumpy|Gollum:Precious|Hulk:Angry|Tarzan:Swing|Peter Pan:Young|Homer Simpson:Couch|Wonder Woman:Truth|King Kong:Climb|Pinocchio:Lies|Scooby-Doo:Van",
@@ -111,21 +117,30 @@ const P={
 "Party night":"Dance floor:Sticky|Hangover:Morning|Tequila:Lime|Bouncer:Door|Taxi home:Late|Beer pong:Aim|Lost phone:Panic|Dressing up:Theme|Truth or dare:Risk|Cocktail:Umbrella|Karaoke mic:Hog|Kebab stop:Sauce|Noisy neighbours:Knock|Surprise party:Shout|Playlist fight:Next|Toilet queue:Dancing|Birthday cake:Blow|Group photo:One more|Designated driver:Water|Conga line:Follow"
 };
 // Sneaky mode: the car gets one word, the imposter gets a different thing of the same kind: several shared clues, a couple of giveaways
-const PAIRS="Penguin|Ostrich,Shark|Octopus,Lion|Bear,Elephant|Whale,Giraffe|Camel,Bee|Butterfly,Owl|Bat,Kangaroo|Rabbit,Hedgehog|Turtle,Parrot|Peacock,Monkey|Squirrel,Crocodile|Snake,Horse|Dog,Pizza|Pancakes,Popcorn|Crisps,Ice cream|Cheesecake,Dosa|Naan,Samosa|Vada pav,Biryani|Butter chicken,Gulab jamun|Doughnut,Sushi|Tacos,Coffee|Energy drink,Beer|Champagne,Chocolate|Honey,Watermelon|Coconut,Lemon|Chilli,Soup|Smoothie,Croissant|Sandwich,Mango|Avocado,Cinema|Concert,Hotel|Cruise ship,Beach|Swimming pool,Museum|Zoo,Casino|Nightclub,Zoo|Circus,Supermarket|Flea market,School|Office,Castle|Church,Desert|Moon,Sauna|Massage,Bakery|Ice cream shop,Paris|Venice,Dubai|Las Vegas,Switzerland|Norway,Dentist|Hairdresser,Pilot|Taxi driver,Firefighter|Lifeguard,Teacher|Football coach,Magician|Pickpocket,Chef|Scientist,Judge|Priest,Detective|Journalist,Spy|Actor,Santa|Postman,Photographer|Painter,Babysitter|Lifeguard,DJ|Guitarist,Batman|James Bond,Vampire|Witch,Ghost|Alien,Mermaid|Unicorn,Pirate|Cowboy,Dragon|Dinosaur,Harry Potter|Spider-Man,Darth Vader|Voldemort,Umbrella|Sunglasses,Mirror|Camera,Password|House key,Toothbrush|Razor,Washing machine|Fridge,Vacuum cleaner|Hairdryer,Candle|Fairy lights,Passport|Credit card,Alarm clock|Doorbell,Suitcase|Handbag,Tattoo|Haircut,Sofa|Hammock,Balloon|Bubble,Skiing|Surfing,Surfing|Skateboarding,Boxing|Fencing,Yoga|Ballet,Chess|Poker,Tennis|Volleyball,Golf|Bowling,Marathon|Cycling race,Karaoke|Talent show,Football|Cricket,Climbing|Bungee jumping,Fishing|Birdwatching,Wedding|Graduation,First date|Job interview,Birthday party|New Year's Eve,Diwali|Christmas,Holi|Carnival,Exam|Driving test,Hangover|Food poisoning,Oktoberfest|Christmas market,Moving house|Going on holiday,Motorbike|Convertible,Taxi|Ambulance,Submarine|Space rocket,Helicopter|Hot air balloon,Cable car|Ferris wheel,Tunnel|Bridge,Speed camera|Parking ticket,Sat nav|Paper map,Auto rickshaw|Tram,Selfie|Postcard,Voice note|Podcast,Dating app|LinkedIn,Wi-Fi|Phone battery,Volcano|Earthquake,Monsoon|Snowstorm,Waterfall|Shower".split(",").map(x=>x.split("|"));
-const DARES=["Whisper every clue like it's top secret.","Give your clue in a terrible foreign accent.","Sing your clue.","Your clue must start with the first letter of your name.","Clues are sound effects only. No words.","Give your clue as if you're furious about it.","Your clue must be exactly two words.","Say your clue like a film trailer voice.","After each clue, the next person asks one yes or no question about it.","Your clue must be a feeling.","Your clue must be a colour, plus one word to defend it.","Name a person you all know who fits the word.","Give your clue like a football commentator.","Say your clue as if you're breaking up with someone.","Your clue must be a place.","No pausing. Take over three seconds and you must give a second clue."];
+const PAIRS="Penguin|Ostrich,Shark|Octopus,Lion|Bear,Elephant|Whale,Giraffe|Camel,Bee|Butterfly,Owl|Bat,Kangaroo|Rabbit,Hedgehog|Turtle,Parrot|Peacock,Monkey|Squirrel,Crocodile|Snake,Horse|Dog,Pizza|Pancakes,Popcorn|Crisps,Ice cream|Cheesecake,Dosa|Naan,Samosa|Vada pav,Biryani|Butter chicken,Gulab jamun|Doughnut,Sushi|Tacos,Coffee|Energy drink,Lemonade|Milkshake,Chocolate|Honey,Watermelon|Coconut,Lemon|Chilli,Soup|Smoothie,Croissant|Sandwich,Mango|Avocado,Cinema|Concert,Hotel|Cruise ship,Beach|Swimming pool,Museum|Zoo,Arcade|Bowling alley,Zoo|Circus,Supermarket|Flea market,School|Office,Castle|Church,Desert|Moon,Sauna|Massage,Bakery|Ice cream shop,Paris|Venice,Dubai|Las Vegas,Switzerland|Norway,Dentist|Hairdresser,Pilot|Taxi driver,Firefighter|Lifeguard,Teacher|Football coach,Magician|Pickpocket,Chef|Scientist,Judge|Priest,Detective|Journalist,Spy|Actor,Santa|Postman,Photographer|Painter,Babysitter|Lifeguard,DJ|Guitarist,Batman|James Bond,Vampire|Witch,Ghost|Alien,Mermaid|Unicorn,Pirate|Cowboy,Dragon|Dinosaur,Harry Potter|Spider-Man,Darth Vader|Voldemort,Umbrella|Sunglasses,Mirror|Camera,Password|House key,Toothbrush|Razor,Washing machine|Fridge,Vacuum cleaner|Hairdryer,Candle|Fairy lights,Passport|Credit card,Alarm clock|Doorbell,Suitcase|Handbag,Tattoo|Haircut,Sofa|Hammock,Balloon|Bubble,Skiing|Surfing,Surfing|Skateboarding,Boxing|Fencing,Yoga|Ballet,Chess|Poker,Tennis|Volleyball,Golf|Bowling,Marathon|Cycling race,Karaoke|Talent show,Football|Cricket,Climbing|Bungee jumping,Fishing|Birdwatching,Wedding|Graduation,First date|Job interview,Birthday party|New Year's Eve,Diwali|Christmas,Holi|Carnival,Exam|Driving test,Headache|Toothache,Oktoberfest|Christmas market,Moving house|Going on holiday,Motorbike|Convertible,Taxi|Ambulance,Submarine|Space rocket,Helicopter|Hot air balloon,Cable car|Ferris wheel,Tunnel|Bridge,Speed camera|Parking ticket,Sat nav|Paper map,Auto rickshaw|Tram,Selfie|Postcard,Voice note|Podcast,Dating app|LinkedIn,Wi-Fi|Phone battery,Volcano|Earthquake,Monsoon|Snowstorm,Waterfall|Shower".split(",").map(x=>x.split("|"));
+const DARES=["Whisper every clue like it's top secret.","Give your clue in a robot voice.","Sing your clue.","Your clue must start with the first letter of your name.","Clues are sound effects only. No words.","Give your clue as if you're furious about it.","Your clue must be exactly two words.","Say your clue like a film trailer voice.","After each clue, the next person asks one yes or no question about it.","Your clue must be a feeling.","Your clue must be a colour, plus one word to defend it.","Name a person you all know who fits the word.","Give your clue like a football commentator.","Say your clue as if you're breaking up with someone.","Your clue must be a place.","No pausing. Take over three seconds and you must give a second clue."];
+const ADULT=["Guilty pleasures","Party night"],FAMILY=Object.keys(P).filter(k=>!ADULT.includes(k));
 const OWN="Our own words",K="imposter-car-v1",$=i=>document.getElementById(i),app=$("app");
 const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt()+";");
 const rnd=n=>Math.floor(Math.random()*n),mix=a=>{a=[...a];for(let i=a.length;i-->1;){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 let S,tick;
-const fresh=()=>({v:"setup",players:[1,2,3,4].map(id=>({id,n:"",s:0})),driver:0,dv:2,imps:1,help:"category",mins:3,packs:["Food","Animals","Places","At home"],own:"",dares:true,wild:false,sound:true,rated:{},used:[],r:null});
+const fresh=()=>({v:"setup",players:[1,2,3,4].map(id=>({id,n:"",s:0})),driver:0,dv:2,imps:1,help:"category",mins:3,packs:["Food","Animals","Places","At home"],own:"",dares:true,wild:false,sound:true,tap:false,goal:10,over:false,on:false,rated:{},used:[],r:null});
 // Everything stays in this browser's local storage
-let stored=true;
+let stored=true;try{localStorage.setItem(K+"-test","1");localStorage.removeItem(K+"-test")}catch{stored=false}
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch{stored=false}};
 const name=id=>{const i=S.players.findIndex(p=>p.id===id);return S.players[i].n.trim()||"Player "+(i+1)};
 const holders=()=>S.players.filter(p=>p.id!==S.driver);
 const maxImp=()=>Math.max(1,Math.min(3,Math.floor((holders().length-1)/2)));
 const list=ids=>ids.map(name).join(" and ");
 const ownWords=()=>[...new Set(S.own.split(/[,\n]/).map(w=>w.trim()).filter(Boolean))];
+const reset=()=>{S.players.forEach(p=>p.s=0);S.over=S.on=false};
+// Why the game can't start yet, or "" if it can
+const why=()=>{const names=S.players.map(p=>name(p.id).toLowerCase());
+ if(holders().length<3)return"You need at least 3 players, not counting the driver.";
+ if(new Set(names).size<names.length)return"Two players have the same name. Change one so you can tell them apart.";
+ if(S.help!=="decoy"&&!S.packs.some(k=>P[k])&&!(S.packs.includes(OWN)&&ownWords().length))return"Pick a word pack or add your own words.";
+ return""};
+const note=()=>why()||(S.over?"The last game is finished, so scores restart at zero.":"");
 const btn=(a,t,c="",x="")=>`<button type="button" data-a="${a}" class="${c}" ${x}>${t}</button>`;
 const pick=(a,val,opts)=>`<div class="wrap">${opts.map(([v,t])=>btn(a,t,v===val?"on":"",`data-v="${v}" aria-pressed="${v===val}"`)).join("")}</div>`;
 
@@ -143,11 +158,11 @@ const pic=`<svg class="pic" viewBox="0 0 400 190" aria-hidden="true">
 <rect x="112" y="156" width="32" height="24" rx="6" fill="#111"/><rect x="256" y="156" width="32" height="24" rx="6" fill="#111"/></svg>`;
 
 const scores=()=>`<div class="score">${[...S.players].sort((a,b)=>b.s-a.s).map(p=>`<div><span>${esc(name(p.id))}</span><span>${p.s}</span></div>`).join("")}</div>`;
+const champs=()=>{const top=Math.max(...S.players.map(p=>p.s));return S.goal&&!S.on&&top>=S.goal?S.players.filter(p=>p.s===top).map(p=>p.id):[]};
 const V={
 setup(){
- const sly=S.help==="decoy",n=holders().length,words=sly||S.packs.some(k=>k!==OWN)||ownWords().length,any=S.players.some(p=>p.s);
+ const sly=S.help==="decoy",stop=why(),any=S.players.some(p=>p.s);
  S.imps=Math.min(S.imps,maxImp());
- const why=n<3?"You need at least 3 players, not counting the driver.":!words?"Pick a word pack or add your own words.":"";
  return `<div class="hero">${pic}<div><h1 tabindex="-1">Imposter</h1>
 <p>Everyone sees the same secret word except the imposter. Pass one phone around, give one-word clues, then vote on who's bluffing.</p></div></div>
 <div class="cols"><div><section><h2>Who's playing?</h2>${S.players.map((p,i)=>`<div class="row${any?"":" nos"}"><input id="n${p.id}" data-n="${p.id}" maxlength="18" autocomplete="off" aria-label="Name of player ${i+1}" placeholder="Player ${i+1}" value="${esc(p.n)}"><b>${any?p.s:""}</b>${btn("del","×","",`data-v="${p.id}" aria-label="Remove ${esc(name(p.id))}" ${S.players.length<4?"disabled":""}`)}</div>`).join("")}
@@ -158,16 +173,17 @@ ${sly?`<p style="margin-top:8px">Sneaky mode: the imposter gets a related word, 
 <section><h2>Talk time</h2>${pick("mins",S.mins,[[0,"No limit"],[2,"2 min"],[3,"3 min"],[5,"5 min"]])}</section>
 <section><h2><label for="drv">Is someone driving?</label></h2><select id="drv"><option value="0">No driver in the game</option>${S.players.map(p=>`<option value="${p.id}" ${p.id===S.driver?"selected":""}>Yes, ${esc(name(p.id))}</option>`).join("")}</select>
 ${S.driver?`<p style="margin-top:8px">The driver plays detective: no phone and no word, just listen and help catch the imposter.</p>`:""}</section>
-</div><div><section ${sly?"hidden":""}><h2>Word packs</h2><div class="wrap">${btn("all",S.packs.length>=Object.keys(P).length?"Clear all":"Pick all","quiet")}${[...Object.keys(P),OWN].map(k=>btn("pack",k,S.packs.includes(k)?"on":"",`data-v="${k}" aria-pressed="${S.packs.includes(k)}"`)).join("")}</div>
+</div><div><section ${sly?"hidden":""}><h2>Word packs</h2><div class="wrap">${btn("all",FAMILY.every(k=>S.packs.includes(k))?"Clear all":"Pick all","quiet")}${[...Object.keys(P),OWN].map(k=>btn("pack",ADULT.includes(k)?k+" (18+)":k,S.packs.includes(k)?"on":"",`data-v="${k}" aria-pressed="${S.packs.includes(k)}"`)).join("")}</div>
 ${S.packs.includes(OWN)?`<textarea id="own" rows="3" style="margin-top:10px" aria-label="Your own words" placeholder="Inside jokes, friends, places. Separate with commas.">${esc(S.own)}</textarea>`:""}</section>
-<section><h2>Extras</h2><div class="wrap">${btn("sound","Time-up sound",S.sound?"on":"",`aria-pressed="${S.sound}"`)}${btn("dares","Silly clue rules",S.dares?"on":"",`aria-pressed="${S.dares}"`)}${sly?"":btn("wild","Surprise rounds",S.wild?"on":"",`aria-pressed="${S.wild}"`)}</div>
+<section><h2>Play to</h2>${pick("goal",S.goal,[[0,"No limit"],[5,"5 points"],[10,"10 points"],[20,"20 points"]])}</section>
+<section><h2>Extras</h2><div class="wrap">${btn("tap","Tap to show cards",S.tap?"on":"",`aria-pressed="${S.tap}"`)}${btn("sound","Time-up sound",S.sound?"on":"",`aria-pressed="${S.sound}"`)}${btn("dares","Silly clue rules",S.dares?"on":"",`aria-pressed="${S.dares}"`)}${sly?"":btn("wild","Surprise rounds",S.wild?"on":"",`aria-pressed="${S.wild}"`)}</div>
 <p style="margin-top:8px">${S.dares?"Each round gets a rule, such as singing your clue. ":""}${S.wild&&!sly?"Now and then, everyone is secretly the imposter.":""}</p></section>
 </div></div>
-<div class="end stick"><p id="why">${why}</p>${btn("start","Deal the words","go",why?"disabled":"")}</div>`},
+<div class="end stick"><p id="why">${note()}</p>${btn("start","Deal the words","go",stop?"disabled":"")}</div>`},
 pass(){
  const r=S.r,id=r.peek||r.order[r.i],nx=r.order[r.i+1];
  return `<h1 tabindex="-1">Pass to ${esc(name(id))}</h1><p>${r.peek?"Checking your card again.":`Card ${r.i+1} of ${r.order.length}.`} Shield the screen from your neighbours.</p>
-<button type="button" class="sign" id="card"></button>
+<button type="button" class="sign" id="card" aria-live="polite"></button>
 <div class="end">${btn("next",r.peek?"Back to the game":nx?"Done, next is "+esc(name(nx)):"Done, start talking","go",r.peek?"":"disabled id='nx'")}${r.peek?"":btn("start","Someone doesn't know it? New word","quiet")}</div>`},
 talk(){
  const r=S.r;
@@ -180,24 +196,25 @@ vote(){
  const r=S.r,n=r.n||r.imps.length;
  return `<h1 tabindex="-1">Who's the imposter?</h1><p>Count to three and everyone points${S.driver?", or says a name if you're driving":""}. Then tap ${n>1?`the ${n} names`:"the name"} with the most votes.</p>
 <div class="names">${r.order.map(id=>btn("acc",esc(name(id)),r.acc.includes(id)?"on":"",`data-v="${id}" aria-pressed="${r.acc.includes(id)}"`)).join("")}</div>
-<div class="end">${btn("reveal","Reveal","go",r.acc.length!==n?"disabled":"")}${btn("back","Keep talking","quiet")}</div>`},
+<div class="end">${btn("reveal","Reveal","go",r.acc.length!==n?"disabled":"")}${btn("tie","It's a tie","quiet")}${btn("back","Keep talking","quiet")}</div>`},
 guess(){
  const r=S.r,m=r.imps.length>1;
  return `<h1 tabindex="-1">Caught!</h1><p>${esc(list(r.imps))} ${m?"were the imposters":"was the imposter"}. One last chance: guess the secret word out loud to steal the round.</p>
 ${r.shown?`<div class="plate">The word was<strong>${esc(r.word)}</strong></div>`:""}
 <div class="end">${r.shown?btn("stole","They guessed it","go")+btn("held","They got it wrong","go"):btn("show","Show the word","go")}</div>`},
 done(){
- const r=S.r,m=r.imps.length>1;
+ const r=S.r,m=r.imps.length>1,ch=champs();
  if(r.won==="all")return `<h1 tabindex="-1">You were all imposters!</h1><p>Nobody had the word. Every single clue was a bluff, so no points this time.</p><section><h2>Scores</h2>${scores()}</section>
 <div class="end">${btn("start","Next round","go")}${btn("setup","Change players or words","quiet")}</div>`;
  return `<h1 tabindex="-1">${r.won==="crew"?"Imposter caught!":r.won==="stole"?"Stolen!":`The imposter${m?"s":""} got away`}</h1>
-<p>${esc(list(r.imps))} ${m?"were the imposters":"was the imposter"}${r.won==="away"?`, but you picked ${esc(list(r.acc))}`:""}. ${r.won==="crew"?"One point for everyone else.":`Two points ${m?"each ":""}for bluffing.`}</p>
-<div class="plate">The word was<strong>${esc(r.word)}</strong>${r.decoy?`The imposter had ${esc(r.decoy)}`:""}</div>${r.pair?`<section><h2>How was that pair?</h2>${pick("rate",S.rated[r.pair],[["close","Too similar"],["good","Good"],["far","Too different"]])}${S.rated[r.pair]&&S.rated[r.pair]!=="good"?`<p style="margin-top:8px">Binned. You won't get that pair again.</p>`:""}</section>`:""}<section><h2>Scores</h2>${scores()}</section>
-<div class="end">${btn("start","Next round","go")}${btn("setup","Change players or words","quiet")}</div>`}};
+<p>${esc(list(r.imps))} ${m?"were the imposters":"was the imposter"}${r.won==="away"?r.acc.length?`, but you picked ${esc(list(r.acc))}`:", but the vote was tied":""}. ${r.won==="crew"?"One point for everyone else.":`Two points ${m?"each ":""}for bluffing.`}</p>
+<div class="plate">The word was<strong>${esc(r.word)}</strong>${r.decoy?`The imposter had ${esc(r.decoy)}`:""}</div>${r.pair?`<section><h2>How was that pair?</h2>${pick("rate",S.rated[r.pair],[["close","Too similar"],["good","Good"],["far","Too different"]])}${S.rated[r.pair]&&S.rated[r.pair]!=="good"?`<p style="margin-top:8px">Binned. You won't get that pair again.</p>`:""}</section>`:""}${ch.length?`<p class="rule win">${esc(list(ch))} ${ch.length>1?"win":"wins"} the game!</p>`:""}<section><h2>Scores</h2>${scores()}</section>
+<div class="end">${ch.length?btn("again","New game","go")+btn("on","Keep playing","quiet"):btn("start","Next round","go")}${btn("setup","Change players or words","quiet")}</div>`}};
 
-const face=open=>{const c=$("card");if(!c)return;const r=S.r,id=r.peek||r.order[r.i];
+let shown=false,closer;
+const face=open=>{const c=$("card");clearTimeout(closer);shown=false;if(!c)return;shown=open;if(open&&S.tap)closer=setTimeout(()=>face(false),5000);const r=S.r,id=r.peek||r.order[r.i];
  // Same card colours for every role, so the glow gives nothing away
- if(!open){c.innerHTML="<strong>Hold to look</strong><span>Let go to hide it</span>"+(matchMedia("(hover:hover)").matches?"<span>You can also hold the space bar</span>":"");return}
+ if(!open){c.innerHTML=S.tap?"<strong>Tap to look</strong><span>Tap again to hide it, or wait 5 seconds</span>":"<strong>Hold to look</strong><span>Let go to hide it</span>"+(matchMedia("(hover:hover)").matches?"<span>You can also hold the space bar</span>":"");return}
  if(r.decoy){c.innerHTML=`<span>Your word is</span><strong>${esc(r.imps.includes(id)?r.decoy:r.word)}</strong><span>You might be the imposter</span>`;const n=$("nx");if(n)n.disabled=false;return}
  const imp=r.imps.includes(id),cat="Category: "+esc(r.cat);
  c.innerHTML=imp?`<span>You are the</span><strong>Imposter</strong><span>${S.help==="none"?"Listen and blend in":S.help==="hint"&&r.hint?"Hint: "+esc(r.hint):cat}</span>`:`<span>The word is</span><strong>${esc(r.word)}</strong><span>${S.help==="none"?"Don't make it too obvious":cat}</span>`;
@@ -205,8 +222,13 @@ const face=open=>{const c=$("card");if(!c)return;const r=S.r,id=r.peek||r.order[
 const clock=()=>{const c=$("clk");if(!c)return;const r=S.r,l=Math.max(0,Math.ceil((r.left??r.end-Date.now())/1000));
  const t=l?`${Math.floor(l/60)}:${String(l%60).padStart(2,"0")}`:"Vote!";if(c.textContent!==t)c.textContent=t;
  if(!l&&!r.rang){r.rang=1;save();chime();try{navigator.vibrate?.([200,100,200])}catch{}}};
-const draw=(top=true)=>{document.body.dataset.v=S.v;app.innerHTML=V[S.v]();awake();save();if(S.v==="pass")face(false);clearInterval(tick);if(S.v==="talk"){clock();tick=setInterval(clock,250)}
- if(top){scrollTo(0,0);app.querySelector("h1").focus({preventScroll:true})}};
+let quiet=0;
+const hush=()=>quiet=performance.now()+400;
+const draw=(top=true)=>{if(top)hush();
+ const f=app.contains(document.activeElement)&&!top?document.activeElement:null,at=f&&(f.id?"#"+f.id:f.dataset.a?`[data-a="${f.dataset.a}"]`+(f.dataset.v!=null?`[data-v="${CSS.escape(f.dataset.v)}"]`:""):"");
+ document.body.dataset.v=S.v;app.innerHTML=V[S.v]();awake();save();if(S.v==="pass")face(false);clearInterval(tick);if(S.v==="talk"){clock();tick=setInterval(clock,250)}
+ if(top){scrollTo(0,0);app.querySelector("h1").focus({preventScroll:true})}
+ else if(f)((at&&app.querySelector(at))||app.querySelector("h1")).focus({preventScroll:true})};
 const go=v=>{S.v=v;draw()};
 let audio,lock;
 const chime=()=>{if(!S.sound||!audio)return;[660,880,660].forEach((f,i)=>{const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+i*.22;o.frequency.value=f;g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+.21)})};
@@ -216,52 +238,81 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden)awake()});
 
 const deal=()=>{
  const sly=S.help==="decoy";let pool=[];if(sly){const ok=PAIRS.filter(x=>(S.rated[x.join("|")]||"good")==="good");pool=(ok.length?ok:PAIRS).map(x=>[x[0],"","",x[1]])}else for(const k of S.packs)if(k===OWN)ownWords().forEach(w=>pool.push([w,"",k]));else(P[k]||"").split("|").filter(Boolean).forEach(x=>{const[w,h]=x.split(":");pool.push([w,h,k])});
- let left=pool.filter(x=>!S.used.includes(x[0]));if(!left.length){const all=new Set(pool.map(x=>x[0]));S.used=S.used.filter(w=>!all.has(w));left=pool}
+ if(why()||!pool.length)return go("setup");
+ if(S.over)reset();
+ let left=pool.filter(x=>!S.used.includes(x[0]));if(!left.length){const all=new Set(pool.map(x=>x[0]));const last=S.used.at(-1);S.used=S.used.filter(w=>!all.has(w));left=pool.filter(x=>x[0]!==last);if(!left.length)left=pool}
  // choose a pack first so a big pack doesn't drown out a small one
  const packs=[...new Set(left.map(x=>x[2]))],k=packs[rnd(packs.length)],set=left.filter(x=>x[2]===k),got=set[rnd(set.length)];let[word,hint,cat,decoy]=got;
  S.used.push(word);const pair=decoy?word+"|"+decoy:"";if(decoy&&rnd(2))[word,decoy]=[decoy,word];const order=holders().map(p=>p.id);
  S.imps=Math.min(S.imps,maxImp());
  const wild=S.wild&&!sly&&rnd(6)===0;
  S.r={word,hint,cat,decoy,pair,n:S.imps,dare:S.dares?DARES[rnd(DARES.length)]:"",order,i:0,imps:wild?order:mix(order).slice(0,S.imps),first:order[rnd(order.length)],acc:[],peek:0};go("pass")};
-const finish=won=>{const r=S.r;r.won=won;if(won!=="all")S.players.forEach(p=>{const im=r.imps.includes(p.id);if(won==="crew"?!im:im)p.s+=won==="crew"?1:2});go("done")};
+const finish=won=>{const r=S.r;r.won=won;if(won!=="all")S.players.forEach(p=>{const im=r.imps.includes(p.id);if(won==="crew"?!im:im)p.s+=won==="crew"?1:2});S.over=won!=="all"&&champs().length>0;go("done")};
+// First tap asks, second tap does it
+const sure=(b,ask)=>{if(b.dataset.ok)return performance.now()-b.dataset.ok>400;const was=b.textContent;b.dataset.ok=performance.now();b.textContent=ask;setTimeout(()=>{if(b.isConnected){delete b.dataset.ok;b.textContent=was}},4000);return false};
 const A={
  add(){const id=Math.max(0,...S.players.map(p=>p.id))+1;S.players.push({id,n:"",s:0});draw(false);$("n"+id).focus()},
  del(v){S.players=S.players.filter(p=>p.id!=v);if(S.driver==v)S.driver=0;draw(false)},
- zero(){const b=app.querySelector("[data-a=zero]");if(!b.dataset.ok){b.dataset.ok=1;b.textContent="Tap again to reset";setTimeout(()=>{if(b.isConnected){delete b.dataset.ok;b.textContent="Reset scores"}},4000);return}S.players.forEach(p=>p.s=0);draw(false)},
+ zero(v,b){if(sure(b,"Tap again to reset")){reset();draw(false)}},
  pack(v){S.packs=S.packs.includes(v)?S.packs.filter(x=>x!==v):[...S.packs,v];draw(false);if(v===OWN)$("own")?.focus()},
- all(){const k=Object.keys(P),full=S.packs.length>=k.length;S.packs=[...(full?[]:k),...(S.packs.includes(OWN)?[OWN]:[])];draw(false)},
+ all(){// 18+ packs are only ever picked by hand
+ const full=FAMILY.every(k=>S.packs.includes(k)),extra=[...ADULT,OWN].filter(k=>S.packs.includes(k));S.packs=full?extra.filter(k=>k===OWN):[...FAMILY,...extra];draw(false)},
  dares(){S.dares=!S.dares;draw(false)},wild(){S.wild=!S.wild;draw(false)},
  rate(v){const k=S.r.pair;if(S.rated[k]===v)delete S.rated[k];else S.rated[k]=v;draw(false)},
  sound(){S.sound=!S.sound;draw(false);chime()},
  imps(v){S.imps=+v;draw(false)},help(v){S.help=v;draw(false)},mins(v){S.mins=+v;draw(false)},
- start:deal,setup(){go("setup")},scrap(){S.r=null;go("setup")},
+ start:deal,setup(){go("setup")},scrap(v,b){if(sure(b,"Tap again to scrap it")){S.r=null;go("setup")}},
  next(){const r=S.r;if(r.peek){r.peek=0;return go("talk")}if(++r.i<r.order.length)return draw();r.i=r.order.length-1;if(S.mins)r.end=Date.now()+S.mins*6e4;go("talk")},
  peek(v){S.r.peek=+v;go("pass")},
  pause(){const r=S.r;if(r.left!=null){r.end=Date.now()+r.left;r.left=null}else r.left=Math.max(0,r.end-Date.now());draw(false)},
  more(){const r=S.r;r.rang=0;if(r.left!=null)r.left+=6e4;else r.end=Math.max(Date.now(),r.end)+6e4;clock();save()},
  vote(){S.r.acc=[];go("vote")},back(){go("talk")},
  acc(v){const r=S.r;v=+v;r.acc=r.acc.includes(v)?r.acc.filter(x=>x!==v):[...r.acc,v].slice(-(r.n||r.imps.length));draw(false)},
+ tie(v,b){if(!sure(b,"Tap again to confirm the tie"))return;const r=S.r;r.acc=[];finish(r.imps.length===r.order.length?"all":"away")},
+ again(){reset();deal()},on(){S.over=false;S.on=true;hush();draw(false)},goal(v){S.goal=+v;S.on=false;S.over=S.over&&champs().length>0;draw(false)},tap(){S.tap=!S.tap;draw(false)},
  reveal(){const r=S.r;if(r.imps.length===r.order.length)return finish("all");r.imps.every(x=>r.acc.includes(x))?go("guess"):finish("away")},
- show(){S.r.shown=1;draw(false)},stole(){finish("stole")},held(){finish("crew")}};
+ show(){S.r.shown=1;hush();draw(false)},stole(){finish("stole")},held(){finish("crew")}};
 
-app.addEventListener("click",e=>{try{audio??=new AudioContext();if(audio.state==="suspended")audio.resume()}catch{}
- const b=e.target.closest("[data-a]");if(b&&!b.disabled)A[b.dataset.a](b.dataset.v)});
+app.addEventListener("click",e=>{try{audio??=new AudioContext();if(audio.state!=="running")audio.resume()}catch{}
+ const b=e.target.closest("[data-a]");if(b&&!b.disabled&&performance.now()>quiet)A[b.dataset.a](b.dataset.v,b)});
 app.addEventListener("input",e=>{const t=e.target;
  if(t.dataset.n){const p=S.players.find(p=>p.id==t.dataset.n);p.n=t.value;const o=[...$("drv").options].find(o=>o.value==p.id);o.textContent="Yes, "+name(p.id)}
- if(t.id==="own"){S.own=t.value;const ok=holders().length>2&&(S.packs.length>1||ownWords().length);document.querySelector(".go").disabled=!ok;$("why").textContent=ok?"":holders().length<3?"You need at least 3 players, not counting the driver.":"Pick a word pack or add your own words."}save()});
+ if(t.id==="own")S.own=t.value;
+ const stop=why();app.querySelector(".go").disabled=!!stop;$("why").textContent=note();save()});
 app.addEventListener("change",e=>{if(e.target.id==="drv"){S.driver=+e.target.value;draw(false)}});
-app.addEventListener("pointerdown",e=>{const c=e.target.closest("#card");if(c){try{c.setPointerCapture(e.pointerId)}catch{}face(true)}});
-for(const x of["pointerup","pointercancel","blur"])addEventListener(x,()=>face(false));
+app.addEventListener("pointerdown",e=>{const c=e.target.closest("#card");if(c&&!S.tap&&performance.now()>quiet){try{c.setPointerCapture(e.pointerId)}catch{}face(true)}});
+for(const x of["pointerup","pointercancel"])addEventListener(x,()=>{if(!S.tap)face(false)});
+addEventListener("blur",()=>face(false));
+app.addEventListener("click",e=>{if(S.tap&&e.target.closest("#card")&&performance.now()>quiet)face(!shown)});
 document.addEventListener("visibilitychange",()=>face(false));
 app.addEventListener("contextmenu",e=>{if(e.target.closest("#card"))e.preventDefault()});
 // Space holds the card open from anywhere on the pass screen
-addEventListener("keydown",e=>{const other=e.target.closest?.("button:not(#card)");if($("card")&&!other&&(e.key===" "||(e.key==="Enter"&&e.target.id==="card"))){e.preventDefault();if(!e.repeat)face(true)}});
-addEventListener("keyup",e=>{if($("card")&&(e.key===" "||e.key==="Enter"))face(false)});
+addEventListener("keydown",e=>{const other=e.target.closest?.("button:not(#card)");if($("card")&&!S.tap&&!other&&(e.key===" "||(e.key==="Enter"&&e.target.id==="card"))){e.preventDefault();if(!e.repeat)face(true)}});
+addEventListener("keyup",e=>{if($("card")&&!S.tap&&(e.key===" "||e.key==="Enter"))face(false)});
 $("share").addEventListener("click",async()=>{const b=$("share"),url="https://sric.me/games/imposter/";
  if(navigator.share&&matchMedia("(pointer:coarse)").matches){try{await navigator.share({title:"Imposter",text:"Play Imposter on one phone",url})}catch{}return}
  try{await navigator.clipboard.writeText(url);b.textContent="Link copied"}catch{b.textContent="sric.me/games/imposter"}setTimeout(()=>b.textContent="Share this game",2500)});
+$("wipe").addEventListener("click",()=>{const b=$("wipe"),label="Delete saved data";
+ if(!b.dataset.ok){b.dataset.ok=1;b.textContent="Tap again to delete names and scores";setTimeout(()=>{delete b.dataset.ok;if(b.textContent!=="Deleted")b.textContent=label},4000);return}
+ S=fresh();draw();b.textContent="Deleted";setTimeout(()=>b.textContent=label,2500)});
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+// Take only what still makes sense from a saved game
+const load=o=>{const d=fresh();if(!o||!Array.isArray(o.players))return d;
+ const ids=new Set(),ps=o.players.filter(p=>p&&Number.isInteger(p.id)&&p.id>0&&!ids.has(p.id)&&ids.add(p.id)).slice(0,12).map(p=>({id:p.id,n:String(p.n??"").slice(0,18),s:Number.isFinite(p.s)?p.s:0}));
+ if(ps.length<3)return d;d.players=ps;
+ for(const k of["dares","wild","sound","tap","over","on"])if(typeof o[k]==="boolean")d[k]=o[k];
+ for(const[k,ok]of[["imps",[1,2,3]],["mins",[0,2,3,5]],["goal",[0,5,10,20]],["help",["none","category","hint","decoy"]],["driver",[0,...ids]]])if(ok.includes(o[k]))d[k]=o[k];
+ if(typeof o.own==="string")d.own=o.own;
+ if(Array.isArray(o.packs))d.packs=o.packs.filter(k=>k===OWN||Object.hasOwn(P,k));
+ if(Array.isArray(o.used))d.used=o.used.filter(w=>typeof w==="string");
+ if(o.rated&&typeof o.rated==="object")d.rated={...o.rated};
+ const r=o.r,known=a=>Array.isArray(a)&&a.length&&a.every(i=>d.players.some(p=>p.id===i));
+ if(r&&typeof r.word==="string"&&known(r.order)&&known(r.imps)&&Array.isArray(r.acc)&&r.order[r.i]&&Object.hasOwn(V,o.v)){d.r=r;d.v=o.v}
+ return d};
 let old;try{old=JSON.parse(localStorage.getItem(K))}catch{}
-S={...fresh(),...(old?.players?.length?old:{})};if(!V[S.v]||(S.v!=="setup"&&!S.r))S.v="setup";draw(false);
+try{S=load(old);
+ // Saves from before games had an end don't say whether this one is over
+ if(old&&old.over===undefined&&S.v==="done"&&S.r.won!=="all")S.over=champs().length>0;
+ draw(false)}catch{S=fresh();draw(false)}
 }
 </script></body></html>
