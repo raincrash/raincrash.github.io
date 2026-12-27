@@ -2,7 +2,7 @@
 title: Games
 permalink: /games/
 description: "Small free browser games by Sricharan Chiruvolu. No app, no sign-up."
-image: /games/imposter/og.png
+image: /games/imposter/share.png
 ---
 Small games I made for friends. They're free, run in your browser and need no
 app or sign-up.
