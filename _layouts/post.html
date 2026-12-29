@@ -5,13 +5,8 @@ layout: default
 {%- assign minutes = words | divided_by: 220 | at_least: 1 -%}
 <article class="post">
   <header class="post__header">
-    <p class="post__meta mono">
-      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y-%m-%d" }}</time>
-      <span class="sep">·</span>{{ minutes }} min read
-      {%- for tag in page.tags %}<span class="tag">#{{ tag }}</span>{% endfor %}
-    </p>
-    <h1 class="post__title">{{ page.title }}</h1>
-    {% if page.description %}<p class="post__lede">{{ page.description }}</p>{% endif %}
+    <h1>{{ page.title }}</h1>
+    <p class="post__meta small"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %B %Y" }}</time>, {{ minutes }} min read</p>
   </header>
 
   <div class="prose prose--post">
@@ -19,11 +14,7 @@ layout: default
   </div>
 
   <nav class="post__nav" aria-label="More posts">
-    {% if page.previous %}
-      <a class="post__nav-prev" href="{{ page.previous.url | relative_url }}"><span>← older</span>{{ page.previous.title }}</a>
-    {% else %}<span></span>{% endif %}
-    {% if page.next %}
-      <a class="post__nav-next" href="{{ page.next.url | relative_url }}"><span>newer →</span>{{ page.next.title }}</a>
-    {% endif %}
+    {% if page.next %}<p>Next: <a href="{{ page.next.url | relative_url }}">{{ page.next.title }}</a></p>{% endif %}
+    {% if page.previous %}<p>Previous: <a href="{{ page.previous.url | relative_url }}">{{ page.previous.title }}</a></p>{% endif %}
   </nav>
 </article>

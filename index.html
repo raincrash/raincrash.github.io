@@ -4,13 +4,12 @@ section: home
 ---
 {% include person-jsonld.html %}
 <section class="home">
-  <canvas class="mesh home__mark" aria-hidden="true"></canvas>
-  <h1 class="home__name">Sricharan Chiruvolu</h1>
-  <p class="home__role">Notes on machine learning, 3D vision and geometry.</p>
-  <nav class="home__nav" aria-label="Sections">
-    <a href="{{ '/about/' | relative_url }}">About</a>
-    <a href="{{ '/blog/' | relative_url }}">Random musings</a>
-    <a href="https://github.com/{{ site.handles.github }}" rel="noopener">GitHub</a>
-    <a href="{{ '/photography/' | relative_url }}">Photography</a>
-  </nav>
+  <h1>Sricharan Chiruvolu</h1>
+  <p>I’m an AI research engineer in Munich, working on computer vision, 3D
+    reconstruction and generative modelling. There’s more
+    <a href="{{ '/about/' | relative_url }}">about me</a> if you’d like it.</p>
+  <p>I write <a href="{{ '/blog/' | relative_url }}">notes on machine learning, 3D
+    vision and geometry</a>, and put code on
+    <a href="https://github.com/{{ site.handles.github }}" rel="noopener">GitHub</a>. I also
+    <a href="{{ '/photography/' | relative_url }}">take photographs</a>, on film and digital.</p>
 </section>

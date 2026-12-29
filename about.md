@@ -6,7 +6,7 @@ description: "Sricharan Chiruvolu is an AI research engineer in Munich, working 
 ---
 {% include person-jsonld.html %}
 
-<img class="about-photo" src="{{ site.author.avatar | relative_url }}" alt="Sricharan Chiruvolu" width="88" height="88">
+<img class="about-photo" src="{{ site.author.avatar | relative_url }}" alt="Sricharan Chiruvolu" width="150" height="150">
 
 Hi, I'm Sricharan Chiruvolu (Sri), an AI research engineer based in Munich. I
 specialise in computer vision, 3D reconstruction and generative modelling, and I
@@ -29,9 +29,4 @@ drop a note below.
 
 {% include contact-form.html %}
 
-<ul class="chips about-links">
-  <li>{% include email-link.html %}</li>
-  <li><a href="https://github.com/{{ site.handles.github }}" rel="noopener">github</a></li>
-  <li><a href="https://www.linkedin.com/in/{{ site.handles.linkedin }}/" rel="noopener">linkedin</a></li>
-  <li><a class="chips__item--accent" href="{{ '/assets/SricharanChiruvolu-CV.pdf' | relative_url }}" target="_blank" rel="noopener">cv (pdf)</a></li>
-</ul>
+<p>You can also {% include email-link.html %} me, find me on <a href="https://github.com/{{ site.handles.github }}" rel="noopener">GitHub</a> or <a href="https://www.linkedin.com/in/{{ site.handles.linkedin }}/" rel="noopener">LinkedIn</a>, or read my <a href="{{ '/assets/SricharanChiruvolu-CV.pdf' | relative_url }}" target="_blank" rel="noopener">CV (PDF)</a>.</p>

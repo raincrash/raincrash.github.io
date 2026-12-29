@@ -1,13 +1,12 @@
 // Rouge highlighting, driven by tokens so it follows light/dark.
 :root {
-  --hl-comment: #8a8a93; --hl-keyword: #7c3aed; --hl-string: #15803d;
-  --hl-number: #c2410c; --hl-func: #1d4ed8; --hl-type: #0e7490; --hl-err: #b91c1c;
+  --hl-comment: #6b6b6b; --hl-keyword: #6a3295; --hl-string: #15803d;
+  --hl-number: #9a4a00; --hl-func: #1438c8; --hl-type: #0e7490; --hl-err: #b91c1c;
 }
 @mixin hl-dark {
-  --hl-comment: #6b6b75; --hl-keyword: #c4b5fd; --hl-string: #86efac;
-  --hl-number: #fdba74; --hl-func: #93c5fd; --hl-type: #67e8f9; --hl-err: #fca5a5;
+  --hl-comment: #a0a0a0; --hl-keyword: #cdaaf0; --hl-string: #86efac;
+  --hl-number: #fdba74; --hl-func: #9dbaff; --hl-type: #67e8f9; --hl-err: #fca5a5;
 }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { @include hl-dark; } }
 :root[data-theme="dark"] { @include hl-dark; }
 
 .highlight {
@@ -19,7 +18,7 @@
   .m, .mb, .mf, .mh, .mi, .il, .mo { color: var(--hl-number); }
   .nf, .fm, .nb, .nd { color: var(--hl-func); }
   .na, .nt, .nv, .vc, .vg, .vi { color: var(--hl-type); }
-  .o, .p { color: var(--fg-soft); }
+  .o, .p { color: var(--fg); }
   .err { color: var(--hl-err); }
   .gd { color: var(--hl-err); }
   .gi { color: var(--hl-string); }

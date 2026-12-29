@@ -124,17 +124,17 @@ the usual choice for Jekyll sites (free tier: 50 messages a month, spam filterin
 
 ## Design
 
-One small system used on every page. Keep new pages and posts inside it.
+A plain page: black text on white, ordinary blue links, one book typeface.
 
-- **Mark**: a wireframe icosahedron with orange vertices. It turns slowly in the header
-  and, larger, on the home page (`<canvas class="mesh">` + `assets/js/mesh.js`), and is
-  the favicon and the share-card logo. It's the only decoration on the site.
-- **Colour** (`_sass/_tokens.scss`): ink on warm paper, light and dark. One accent,
-  orange (`--accent`), for links, the current nav item, focus rings and the mark's
-  vertices. Readable grey is `--muted`; `--faint` is for lines and decoration only.
-- **Type**: Inter for UI and headings (page titles 2rem/700), Source Serif for reading
-  (posts), JetBrains Mono only for dates, metadata and code.
-- **Layout**: a 44rem text column; photography pages go wide (76rem).
+- **Colour** (`_sass/_tokens.scss`): white, near-black, one grey (`--muted`) and link blue.
+  Visited links in text are purple. White is the default for everyone; dark is opt-in from
+  the footer.
+- **Type**: Literata for everything. JetBrains Mono is for code only.
+- **Navigation**: the home page is a short introduction whose links are the menu. Other
+  pages have one row of links; the current page is plain text.
+- **Layout**: a 42.5rem text column; photography pages go wide (76rem).
+- **Avoid**: logos, cards, pills, chips, rounded corners, arrows, small mono labels.
+- The wireframe icosahedron survives only as the tab icon and `assets/og/logo.png`.
 
 ## How it fits together
 
@@ -148,7 +148,6 @@ _includes/               head (SEO, fonts, KaTeX) · header · footer
 _sass/                   tokens · base · chrome (header/footer) · home · blog
                          prose (article typography) · syntax · photography
 assets/js/site.js        theme toggle, album batch loading, lightbox
-assets/js/mesh.js        the wireframe mark (header logo, home page)
 assets/favicon.svg       the mark as a static favicon
 assets/og/               share images; og/posts/ per-post cards
 bin/                     serve · build · new-post · og-card · add-photos (+ _env)

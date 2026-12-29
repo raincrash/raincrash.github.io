@@ -6,22 +6,15 @@ wide: true
 description: Photographs by Sricharan Chiruvolu from around the world, on film and digital.
 ---
 <header class="gallery-header">
-  <div>
-    <h1>Photography</h1>
+  <h1>Photography</h1>
     <p>I shoot a bit of everything, from the night sky to city streets to little details
       I notice on walks, wherever I happen to be. I love both film and digital, and
       switch between them depending on the mood. More of it, day to day, on
       <a href="https://instagram.com/{{ site.handles.instagram }}" rel="noopener">Instagram</a>.</p>
-  </div>
   {%- if site.data.photography.cameras %}
-  <dl class="kit" aria-label="Cameras">
-    {%- for group in site.data.photography.cameras %}
-    <div class="kit__row">
-      <dt class="mono">{{ group.label }}</dt>
-      <dd>{% for m in group.models %}<span class="kit__model">{{ m }}</span>{% unless forloop.last %}<span class="kit__sep" aria-hidden="true"> / </span>{% endunless %}{% endfor %}</dd>
-    </div>
-    {%- endfor %}
-  </dl>
+  <p class="small">
+    {%- for group in site.data.photography.cameras %}{{ group.label }}: {{ group.models | join: ", " }}.{% unless forloop.last %}<br>{% endunless %}{% endfor -%}
+  </p>
   {%- endif %}
 </header>
 
@@ -38,10 +31,7 @@ description: Photographs by Sricharan Chiruvolu from around the world, on film a
         <div class="album__cover">
           <img src="{{ '/assets/photos/' | append: cat.slug | append: '/thumbs/' | append: cover | relative_url }}" alt="{{ cat.name }} photography" width="900" height="675" {% if shown > 6 %}loading="lazy" {% endif %}decoding="async">
         </div>
-        <div class="album__meta">
-          <h2 class="album__name">{{ cat.name }}</h2>
-          <span class="album__count mono">{{ photos.size }}</span>
-        </div>
+        <h2 class="album__name">{{ cat.name }}</h2>
       </a>
     {%- endif -%}
   {%- endfor -%}
